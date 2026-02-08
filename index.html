@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情绪灯塔 - 你的温暖陪伴</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --warm-pink: #FFE4E1;
+            --soft-coral: #F4A460;
+            --gentle-purple: #E6E6FA;
+            --calm-blue: #E0F4F8;
+            --warm-yellow: #FFF8DC;
+            --text-dark: #4A4A4A;
+            --text-light: #777;
+        }
+        
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #FFF5F5 0%, #FFF8F0 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        /* 首页 */
+        .home-header {
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .logo {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .app-title {
+            font-size: 1.8em;
+            color: var(--soft-coral);
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            color: var(--text-light);
+            font-size: 0.95em;
+        }
+        
+        .main-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 18px 24px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--soft-coral), #FF9A8B);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--soft-coral);
+            border: 2px solid var(--warm-pink);
+        }
+        
+        .btn-emergency {
+            background: linear-gradient(135deg, var(--gentle-purple), #DDA0DD);
+            color: #6B4E7C;
+        }
+        
+        /* 页面切换 */
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 导航栏 */
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 20px;
+        }
+        
+        .nav-btn {
+            background: none;
+            border: none;
+            font-size: 1.3em;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+        
+        .nav-btn:hover {
+            background: var(--warm-pink);
+        }
+        
+        .page-title {
+            font-size: 1.3em;
+            color: var(--soft-coral);
+        }
+        
+        /* 每日记录页面 */
+        .daily-question {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        .daily-question h3 {
+            color: var(--soft-coral);
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .input-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .option-card {
+            background: var(--warm-yellow);
+            padding: 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .option-card:hover {
+            background: var(--soft-coral);
+            color: white;
+        }
+        
+        .option-card.selected {
+            background: var(--soft-coral);
+            color: white;
+        }
+        
+        .option-emoji {
+            font-size: 1.5em;
+        }
+        
+        .text-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--warm-pink);
+            border-radius: 15px;
+            font-size: 1em;
+            resize: none;
+            font-family: inherit;
+            margin-bottom: 15px;
+        }
+        
+        .text-input:focus {
+            outline: none;
+            border-color: var(--soft-coral);
+        }
+        
+        .mood-section {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .mood-label {
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+        
+        .mood-scale {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        
+        .mood-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--warm-pink);
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .mood-number:hover, .mood-number.selected {
+            background: var(--soft-coral);
+            color: white;
+            border-color: var(--soft-coral);
+        }
+        
+        .cycle-section {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .cycle-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--warm-pink);
+            border-radius: 12px;
+            font-size: 1em;
+            background: white;
+        }
+        
+        /* 证据库页面 */
+        .evidence-gallery {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .evidence-item {
+            background: linear-gradient(135deg, var(--warm-yellow), var(--warm-pink));
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .evidence-date {
+            color: var(--text-light);
+            font-size: 0.85em;
+            margin-bottom: 8px;
+        }
+        
+        .evidence-text {
+            font-size: 1.1em;
+            color: var(--text-dark);
+        }
+        
+        .cbt-tool {
+            background: var(--gentle-purple);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .cbt-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #DDA0DD;
+            border-radius: 15px;
+            font-size: 1em;
+            margin-bottom: 15px;
+        }
+        
+        /* 紧急工具包 */
+        .toolkit-section {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .toolkit-item {
+            padding: 15px;
+            background: var(--calm-blue);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .toolkit-item:hover {
+            background: #B8E0F0;
+        }
+        
+        /* 日历页面 */
+        .calendar-container {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+        
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.2s;
+        }
+        
+        .calendar-day:hover {
+            background: var(--warm-pink);
+        }
+        
+        .calendar-day.period {
+            background: var(--soft-coral);
+            color: white;
+        }
+        
+        .calendar-day.predicted {
+            background: var(--gentle-purple);
+            color: #6B4E7C;
+        }
+        
+        .calendar-day.today {
+            border: 2px solid var(--soft-coral);
+        }
+        
+        /* 报告页面 */
+        .report-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .report-title {
+            color: var(--soft-coral);
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .report-list {
+            list-style: none;
+        }
+        
+        .report-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--warm-pink);
+        }
+        
+        .report-list li:last-child {
+            border-bottom: none;
+        }
+        
+        /* 成功动画 */
+        .success-animation {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+        }
+        
+        .success-animation.show {
+            display: block;
+            animation: popIn 0.4s ease;
+        }
+        
+        @keyframes popIn {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+        
+        .success-emoji {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+        
+        /* 设置页面 */
+        .settings-group {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .setting-item {
+            margin-bottom: 15px;
+        }
+        
+        .setting-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+        
+        .setting-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--warm-pink);
+            border-radius: 12px;
+            font-size: 1em;
+        }
+        
+        /* 底部导航 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: var(--warm-pink);
+        }
+        
+        .nav-icon {
+            font-size: 1.5em;
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        .nav-label {
+            font-size: 0.7em;
+            color: var(--text-light);
+        }
+        
+        /* 免责声明 */
+        .disclaimer {
+            font-size: 0.8em;
+            color: var(--text-light);
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        /* 提醒横幅 */
+        .reminder-banner {
+            background: linear-gradient(135deg, var(--gentle-purple), var(--calm-blue));
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .reminder-icon {
+            font-size: 1.5em;
+        }
+        
+        /* 录音按钮 */
+        .record-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--soft-coral);
+            border: none;
+            color: white;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .record-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .record-btn.recording {
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 首页 -->
+        <div id="home-page" class="page active">
+            <div class="home-header">
+                <div class="logo">🏮</div>
+                <h1 class="app-title" id="welcome-title">情绪灯塔</h1>
+                <p class="subtitle">你并不孤单，我在这里陪你</p>
+            </div>
+            
+            <div class="main-actions">
+                <button class="btn btn-primary" onclick="showPage('daily-page')">
+                    <span>✨</span> 记录今日微光
+                </button>
+                <button class="btn btn-secondary" onclick="showPage('evidence-page')">
+                    <span>💝</span> 我需要希望
+                </button>
+                <button class="btn btn-emergency" onclick="showPage('toolkit-page')">
+                    <span>🌊</span> 紧急舒缓
+                </button>
+            </div>
+            
+            <!-- 周期提醒 -->
+            <div id="cycle-reminder" class="reminder-banner" style="display:none;">
+                <span class="reminder-icon">🌙</span>
+                <div>
+                    <strong>情绪敏感期即将到来</strong>
+                    <p style="font-size:0.85em;margin-top:4px;">记得访问你的证据库，照顾好自己 💝</p>
+                </div>
+            </div>
+            
+            <p class="disclaimer">
+                💜 此工具不能替代专业治疗<br>
+                情绪会变化，现在的感受不是永久的
+            </p>
+        </div>
+        
+        <!-- 每日记录页 -->
+        <div id="daily-page" class="page">
+            <div class="nav-bar">
+                <button class="nav-btn" onclick="showPage('home-page')">←</button>
+                <span class="page-title">今日微光</span>
+                <button class="nav-btn" onclick="saveEntry()">✓</button>
+            </div>
+            
+            <div class="daily-question">
+                <h3>今天有什么小事让你感到一点点好？</h3>
+                <div class="input-options">
+                    <div class="option-card" onclick="selectOption(this, 'positive')">
+                        <span class="option-emoji">🌈</span>
+                        <span>一个微小的积极体验</span>
+                    </div>
+                    <div class="option-card" onclick="selectOption(this, 'gentle')">
+                        <span class="option-emoji">🤗</span>
+                        <span>一个对自己的温柔举动</span>
+                    </div>
+                    <div class="option-card" onclick="selectOption(this, 'accomplished')">
+                        <span class="option-emoji">💪</span>
+                        <span>一件完成的小事</span>
+                    </div>
+                </div>
+                <textarea class="text-input" id="daily-note" rows="3" placeholder="写下来，哪怕只是"喝了温水"..."></textarea>
+            </div>
+            
+            <div class="mood-section">
+                <p class="mood-label">现在的情绪分数（1-10）</p>
+                <div class="mood-scale">
+                    <button class="mood-number" onclick="selectMood(1)">1</button>
+                    <button class="mood-number" onclick="selectMood(2)">2</button>
+                    <button class="mood-number" onclick="selectMood(3)">3</button>
+                    <button class="mood-number" onclick="selectMood(4)">4</button>
+                    <button class="mood-number" onclick="selectMood(5)">5</button>
+                    <button class="mood-number" onclick="selectMood(6)">6</button>
+                    <button class="mood-number" onclick="selectMood(7)">7</button>
+                    <button class="mood-number" onclick="selectMood(8)">8</button>
+                    <button class="mood-number" onclick="selectMood(9)">9</button>
+                    <button class="mood-number" onclick="selectMood(10)">10</button>
+                </div>
+            </div>
+            
+            <div class="cycle-section">
+                <p class="mood-label">当前周期阶段</p>
+                <select class="cycle-select" id="cycle-phase">
+                    <option value="">选择阶段（可选）</option>
+                    <option value="follicular">卵泡期（月经后）</option>
+                    <option value="ovulation">排卵期</option>
+                    <option value="luteal">黄体期（经前）</option>
+                    <option value="menstrual">月经期</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- 证据库页 -->
+        <div id="evidence-page" class="page">
+            <div class="nav-bar">
+                <button class="nav-btn" onclick="showPage('home-page')">←</button>
+                <span class="page-title">希望之光</span>
+                <span></span>
+            </div>
+            
+            <div class="evidence-gallery">
+                <h3 style="margin-bottom:15px;color:var(--soft-coral);">这是健康时的你 💝</h3>
+                <div id="evidence-list">
+                    <!-- 动态生成 -->
+                </div>
+            </div>
+            
+            <div class="cbt-tool">
+                <h3 style="margin-bottom:15px;color:#6B4E7C;">认知重构工具</h3>
+                <p style="margin-bottom:10px;font-size:0.9em;">写下你的消极想法：</p>
+                <input type="text" class="cbt-input" id="negative-thought" placeholder="例如：我一无是处...">
+                <button class="btn btn-secondary" onclick="reframeThought()" style="width:100%;">
+                    💡 帮我换个角度看
+                </button>
+                <div id="reframe-result" style="margin-top:15px;display:none;">
+                    <!-- 动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 紧急工具包页 -->
+        <div id="toolkit-page" class="page">
+            <div class="nav-bar">
+                <button class="nav-btn" onclick="showPage('home-page')">←</button>
+                <span class="page-title">紧急舒缓</span>
+                <span></span>
+            </div>
+            
+            <div class="toolkit-section">
+                <h3 style="margin-bottom:15px;color:var(--soft-coral);">5分钟正念 🧘‍♀️</h3>
+                <div class="toolkit-item" onclick="startBreathing()">
+                    <strong>🫁 深呼吸练习</strong>
+                    <p style="font-size:0.85em;margin-top:5px;color:var(--text-light);">吸气4秒，屏息4秒，呼气6秒</p>
+                </div>
+                <div class="toolkit-item" onclick="showGrounding()">
+                    <strong>👣  grounding技巧</strong>
+                    <p style="font-size:0.85em;margin-top:5px;color:var(--text-light);">5-4-3-2-1 感官回归练习</p>
+                </div>
+            </div>
+            
+            <div class="toolkit-section">
+                <h3 style="margin-bottom:15px;color:var(--soft-coral);">安全计划 📋</h3>
+                <div class="toolkit-item" onclick="showSafetyPlan()">
+                    <strong>🛡️ 我的安全计划</strong>
+                    <p style="font-size:0.85em;margin-top:5px;color:var(--text-light);">联系人、安全地点、分散注意的活动</p>
+                </div>
+            </div>
+            
+            <div class="toolkit-section">
+                <h3 style="margin-bottom:15px;color:var(--soft-coral);">专业支持 📞</h3>
+                <div class="toolkit-item" onclick="window.open('tel:400-161-9995')">
+                    <strong>☎️ 全国24小时心理援助热线</strong>
+                    <p style="font-size:0.85em;margin-top:5px;color:var(--text-light);">400-161-9995</p>
+                </div>
+                <div class="toolkit-item" onclick="window.open('tel:010-82951332')">
+                    <strong>☎️ 北京心理危机研究与干预中心</strong>
+                    <p style="font-size:0.85em;margin-top:5px;color:var(--text-light);">010-82951332</p>
+                </div>
+            </div>
+            
+            <p style="text-align:center;padding:20px;color:var(--text-light);">
+                💜 你值得被帮助，求助是勇敢的表现
+            </p>
+        </div>
+        
+        <!-- 日历页 -->
+        <div id="calendar-page" class="page">
+            <div class="nav-bar">
+                <button class="nav-btn" onclick="showPage('home-page')">←</button>
+                <span class="page-title">周期追踪</span>
+                <span></span>
+            </div>
+            
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button class="nav-btn" onclick="changeMonth(-1)">←</button>
+                    <span id="calendar-month">2026年2月</span>
+                    <button class="nav-btn" onclick="changeMonth(1)">→</button>
+                </div>
+                <div class="calendar-grid" id="calendar-days">
+                    <!-- 动态生成 -->
+                </div>
+                <div style="margin-top:20px;display:flex;gap:15px;justify-content:center;font-size:0.85em;">
+                    <span><span style="color:var(--soft-coral);">●</span> 月经期</span>
+                    <span><span style="color:#9B59B6;">●</span> 预测期</span>
+                </div>
+            </div>
+            
+            <div class="report-card" style="margin-top:20px;">
+                <h3 class="report-title">脆弱期自我关怀计划</h3>
+                <ul class="report-list">
+                    <li>🛁 准备温暖的泡澡</li>
+                    <li>🍵 准备喜欢的茶饮</li>
+                    <li>📚 准备轻松的书籍/电影</li>
+                    <li>🤝 联系可以倾诉的朋友</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 报告页 -->
+        <div id="report-page" class="page">
+            <div class="nav-bar">
+                <button class="nav-btn" onclick="showPage('home-page')">←</button>
+                <span class="page-title">健康自我画像</span>
+                <span></span>
+            </div>
+            
+            <div class="report-card">
+                <h3 class="report-title">这周你照顾自己的方式 💝</h3>
+                <ul class="report-list" id="self-care-list">
+                    <li>🌟 记录了3次积极体验</li>
+                    <li>💪 完成了2项小目标</li>
+                    <li>🤗 对自己温柔了5次</li>
+                </ul>
+            </div>
+            
+            <div class="report-card">
+                <h3 class="report-title">你的韧性证据 🌱</h3>
+                <p style="margin-bottom:15px;">当情绪下降后，你如何恢复：</p>
+                <ul class="report-list" id="resilience-list">
+                    <li>📅 1月18日：情绪从3分恢复到6分，通过听音乐</li>
+                    <li>📅 1月25日：情绪从2分恢复到5分，通过和朋友聊天</li>
+                </ul>
+            </div>
+            
+            <div class="report-card">
+                <h3 class="report-title">情绪趋势 📊</h3>
+                <div id="mood-chart" style="height:150px;background:var(--warm-pink);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+                    <span style="color:var(--text-light);">图表加载中...</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 设置页 -->
+        <div id="settings-page" class="page">
+            <div class="nav-bar">
+                <button class="nav-btn" onclick="showPage('home-page')">←</button>
+                <span class="page-title">个性化设置</span>
+                <span></span>
+            </div>
+            
+            <div class="settings-group">
+                <div class="setting-item">
+                    <label class="setting-label">希望被称呼为</label>
+                    <input type="text" class="setting-input" id="user-name" placeholder="例如：小星星">
+                </div>
+                <div class="setting-item">
+                    <label class="setting-label">最有效的鼓励语言风格</label>
+                    <select class="cycle-select" id="encourage-style">
+                        <option value="gentle">温柔型 - "你已经很努力了"</option>
+                        <option value="energetic">活力型 - "你可以的！"</option>
+                        <option value="rational">理性型 - "这只是一个阶段"</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label class="setting-label">不想看到的触发词（用逗号分隔）</label>
+                    <input type="text" class="setting-input" id="trigger-words" placeholder="例如：失败，没用">
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="saveSettings()" style="width:100%;">
+                保存设置
+            </button>
+            
+            <p class="disclaimer">
+                💾 所有数据保存在本地，不会上传到服务器
+            </p>
+        </div>
+        
+        <!-- 成功动画 -->
+        <div class="success-animation" id="success-modal">
+            <div class="success-emoji">✨</div>
+            <h3>已记录</h3>
+            <p style="color:var(--text-light);margin-top:10px;">你今天已经很棒了 💝</p>
+        </div>
+        
+        <!-- 底部导航 -->
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="showPage('home-page')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">首页</span>
+            </div>
+            <div class="nav-item" onclick="showPage('daily-page')">
+                <span class="nav-icon">✨</span>
+                <span class="nav-label">记录</span>
+            </div>
+            <div class="nav-item" onclick="showPage('evidence-page')">
+                <span class="nav-icon">💝</span>
+                <span class="nav-label">希望</span>
+            </div>
+            <div class="nav-item" onclick="showPage('calendar-page')">
+                <span class="nav-icon">📅</span>
+                <span class="nav-label">周期</span>
+            </div>
+            <div class="nav-item" onclick="showPage('settings-page')">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-label">设置</span>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 数据存储
+        let entries = JSON.parse(localStorage.getItem('moodEntries') || '[]');
+        let settings = JSON.parse(localStorage.getItem('moodSettings') || '{}');
+        let currentMood = null;
+        let currentOption = null;
+        let currentDate = new Date();
+        
+        // 初始化 - 首次使用显示欢迎
+        if (entries.length === 0) {
+            // 不预填充数据，首次使用时会显示引导
+            entries = [];
+            saveEntries();
+        }
+        
+        // 页面切换
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            if (pageId === 'evidence-page') loadEvidence();
+            if (pageId === 'calendar-page') renderCalendar();
+            if (pageId === 'report-page') loadReport();
+            if (pageId === 'settings-page') loadSettings();
+        }
+        
+        // 选择选项
+        function selectOption(el, type) {
+            document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            currentOption = type;
+        }
+        
+        // 选择情绪
+        function selectMood(mood) {
+            document.querySelectorAll('.mood-number').forEach(m => m.classList.remove('selected'));
+            event.target.classList.add('selected');
+            currentMood = mood;
+        }
+        
+        // 保存记录
+        function saveEntry() {
+            const note = document.getElementById('daily-note').value;
+            const cyclePhase = document.getElementById('cycle-phase').value;
+            
+            if (!note && !currentOption) {
+                alert('请至少记录一点点 🌱');
+                return;
+            }
+            
+            const entry = {
+                date: new Date().toISOString().split('T')[0],
+                note: note || '记录了一个微小的好事',
+                mood: currentMood || 5,
+                type: currentOption || 'positive',
+                phase: cyclePhase
+            };
+            
+            entries.push(entry);
+            saveEntries();
+            
+            // 显示成功动画
+            document.getElementById('success-modal').classList.add('show');
+            setTimeout(() => {
+                document.getElementById('success-modal').classList.remove('show');
+                showPage('home-page');
+                resetForm();
+            }, 1500);
+        }
+        
+        function saveEntries() {
+            localStorage.setItem('moodEntries', JSON.stringify(entries));
+        }
+        
+        function resetForm() {
+            document.getElementById('daily-note').value = '';
+            document.getElementById('cycle-phase').value = '';
+            document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+            document.querySelectorAll('.mood-number').forEach(m => m.classList.remove('selected'));
+            currentMood = null;
+            currentOption = null;
+        }
+        
+        // 加载证据库
+        function loadEvidence() {
+            const list = document.getElementById('evidence-list');
+            list.innerHTML = '';
+            
+            // 显示最近的积极记录
+            const positiveEntries = entries.filter(e => e.mood >= 5).reverse().slice(0, 5);
+            
+            positiveEntries.forEach(entry => {
+                const div = document.createElement('div');
+                div.className = 'evidence-item';
+                div.innerHTML = `
+                    <div class="evidence-date">${entry.date}</div>
+                    <div class="evidence-text">${entry.note}</div>
+                `;
+                list.appendChild(div);
+            });
+            
+            if (positiveEntries.length === 0) {
+                list.innerHTML = `
+                    <div style="text-align:center;padding:30px 20px;background:var(--warm-pink);border-radius:15px;">
+                        <p style="margin-bottom:15px;color:var(--text-dark);">💝 还没有记录呢</p>
+                        <p style="font-size:0.9em;color:var(--text-light);margin-bottom:20px;">当你记录一些积极体验后，它们会出现在这里，成为你未来的力量来源</p>
+                        <button class="btn btn-secondary" onclick="addDemoData()" style="font-size:0.9em;padding:10px 20px;">
+                            ✨ 添加示例数据体验功能
+                        </button>
+                        <p style="font-size:0.75em;color:var(--text-light);margin-top:10px;">这只是示例，之后可以删除</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // 添加示例数据
+        function addDemoData() {
+            const demoData = [
+                { date: new Date(Date.now() - 86400000 * 3).toISOString().split('T')[0], note: '今天阳光照在桌上很美', mood: 6, type: 'positive' },
+                { date: new Date(Date.now() - 86400000 * 5).toISOString().split('T')[0], note: '我喝完了一杯水', mood: 5, type: 'gentle' },
+                { date: new Date(Date.now() - 86400000 * 7).toISOString().split('T')[0], note: '我给朋友发了一个表情包', mood: 7, type: 'accomplished' }
+            ];
+            entries = [...entries, ...demoData];
+            saveEntries();
+            loadEvidence();
+        }
+        
+        // 认知重构
+        function reframeThought() {
+            const thought = document.getElementById('negative-thought').value;
+            if (!thought) return;
+            
+            const result = document.getElementById('reframe-result');
+            result.style.display = 'block';
+            
+            // 随机选择3条证据
+            const evidences = entries.filter(e => e.mood >= 5).slice(-3);
+            let evidenceText = '';
+            
+            if (evidences.length > 0) {
+                evidenceText = evidences.map(e => `<li>📅 ${e.date}：${e.note}</li>`).join('');
+            } else {
+                evidenceText = '<li>你有勇气寻求帮助，这本身就是力量的体现</li>';
+            }
+            
+            result.innerHTML = `
+                <div style="background:white;padding:15px;border-radius:10px;">
+                    <p style="margin-bottom:10px;"><strong>抑郁的声音说：</strong><br>"${thought}"</p>
+                    <p style="color:var(--soft-coral);margin-bottom:10px;"><strong>但数据显示：</strong></p>
+                    <ul style="list-style:none;">${evidenceText}</ul>
+                    <p style="margin-top:15px;padding-top:15px;border-top:1px dashed #DDA0DD;font-size:0.9em;color:#6B4E7C;">
+                        💜 ${settings.name || '你'}，情绪会变化，这不是永久的。
+                    </p>
+                </div>
+            `;
+        }
+        
+        // 渲染日历
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            document.getElementById('calendar-month').textContent = `${year}年${month + 1}月`;
+            
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            
+            const grid = document.getElementById('calendar-days');
+            grid.innerHTML = '';
+            
+            // 星期标题
+            ['日','一','二','三','四','五','六'].forEach(d => {
+                const div = document.createElement('div');
+                div.style.textAlign = 'center';
+                div.style.fontSize = '0.8em';
+                div.style.color = 'var(--text-light)';
+                div.textContent = d;
+                grid.appendChild(div);
+            });
+            
+            // 空白填充
+            for (let i = 0; i < firstDay; i++) {
+                grid.appendChild(document.createElement('div'));
+            }
+            
+            // 日期
+            const today = new Date().toISOString().split('T')[0];
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const div = document.createElement('div');
+                div.className = 'calendar-day';
+                div.textContent = day;
+                
+                if (dateStr === today) div.classList.add('today');
+                if (isPeriodDay(dateStr)) div.classList.add('period');
+                if (isPredictedPeriod(dateStr)) div.classList.add('predicted');
+                
+                div.onclick = () => togglePeriod(dateStr);
+                grid.appendChild(div);
+            }
+        }
+        
+        function changeMonth(delta) {
+            currentDate.setMonth(currentDate.getMonth() + delta);
+            renderCalendar();
+        }
+        
+        function isPeriodDay(date) {
+            // 简化：从记录中查找月经期的记录
+            return entries.some(e => e.date === date && e.phase === 'menstrual');
+        }
+        
+        function isPredictedPeriod(date) {
+            // 简化预测逻辑：基于28天周期
+            const periods = entries.filter(e => e.phase === 'menstrual').map(e => new Date(e.date));
+            if (periods.length === 0) return false;
+            
+            const checkDate = new Date(date);
+            return periods.some(p => {
+                const diff = (checkDate - p) / (1000 * 60 * 60 * 24);
+                return diff > 0 && diff % 28 < 5;
+            });
+        }
+        
+        function togglePeriod(date) {
+            // 简化：标记/取消标记经期日
+            const existing = entries.find(e => e.date === date && e.phase === 'menstrual');
+            if (existing) {
+                existing.phase = '';
+            } else {
+                entries.push({
+                    date: date,
+                    note: '标记为经期',
+                    mood: 5,
+                    type: 'gentle',
+                    phase: 'menstrual'
+                });
+            }
+            saveEntries();
+            renderCalendar();
+        }
+        
+        // 加载报告
+        function loadReport() {
+            // 统计本周自我照顾方式
+            const recent = entries.slice(-7);
+            document.getElementById('self-care-list').innerHTML = `
+                <li>🌟 记录了${recent.length}次积极体验</li>
+                <li>💪 完成了${recent.filter(e => e.type === 'accomplished').length}项小目标</li>
+                <li>🤗 对自己温柔了${recent.filter(e => e.type === 'gentle').length}次</li>
+            `;
+            
+            // 韧性证据
+            const resilience = entries.filter((e, i, arr) => {
+                if (i === 0) return false;
+                return e.mood >= 5 && arr[i-1].mood < 5;
+            }).slice(-3);
+            
+            document.getElementById('resilience-list').innerHTML = resilience.length > 0 
+                ? resilience.map(e => `<li>📅 ${e.date}：情绪从低谷恢复到${e.mood}分</li>`).join('')
+                : '<li>继续记录，你会看到自己的韧性 💪</li>';
+        }
+        
+        // 设置
+        function loadSettings() {
+            document.getElementById('user-name').value = settings.name || '';
+            document.getElementById('encourage-style').value = settings.style || 'gentle';
+            document.getElementById('trigger-words').value = settings.triggers || '';
+        }
+        
+        function saveSettings() {
+            settings.name = document.getElementById('user-name').value;
+            settings.style = document.getElementById('encourage-style').value;
+            settings.triggers = document.getElementById('trigger-words').value;
+            localStorage.setItem('moodSettings', JSON.stringify(settings));
+            
+            if (settings.name) {
+                document.getElementById('welcome-title').textContent = `${settings.name}的情绪灯塔`;
+            }
+            
+            alert('设置已保存 💝');
+            showPage('home-page');
+        }
+        
+        // 正念练习
+        function startBreathing() {
+            alert('深呼吸练习：\n\n吸气 4 秒...\n屏息 4 秒...\n呼气 6 秒...\n\n重复几次，感受身体的放松 🫁');
+        }
+        
+        function showGrounding() {
+            alert('5-4-3-2-1 grounding技巧：\n\n👀 说出5样你看到的东西\n👂 说出4样你听到的声音\n👋 说出3样你能触摸到的东西\n👃 说出2样你闻到的气味\n👅 说出1样你尝到的味道\n\n专注于当下，感受自己与世界的连接');
+        }
+        
+        function showSafetyPlan() {
+            alert('我的安全计划：\n\n🤝 我可以联系的人：___________\n\n🏠 让我感到安全的地方：___________\n\n🎮 分散注意力的活动：___________\n\n📞 紧急热线：400-161-9995');
+        }
+        
+        // 初始化
+        if (settings.name) {
+            document.getElementById('welcome-title').textContent = `${settings.name}的情绪灯塔`;
+        }
+        
+        // 检查周期提醒
+        function checkCycleReminder() {
+            const today = new Date();
+            const periods = entries.filter(e => e.phase === 'menstrual').map(e => new Date(e.date));
+            if (periods.length === 0) return;
+            
+            const lastPeriod = new Date(Math.max(...periods));
+            const daysSince = (today - lastPeriod) / (1000 * 60 * 60 * 24);
+            
+            if (daysSince >= 25 && daysSince <= 28) {
+                document.getElementById('cycle-reminder').style.display = 'flex';
+            }
+        }
+        
+        checkCycleReminder();
+    </script>
+</body>
+</html>
